@@ -56,7 +56,8 @@ public class PlayerMovement : MonoBehaviour
         playerVelocity.y += gravityValue * Time.deltaTime;
 
         // Move
-        Vector3 finalMove = transform.forward + move * playerSpeed + Vector3.up * playerVelocity.y;
+        Vector3 relativeMove = transform.forward * move.z + transform.right * move.x;
+        Vector3 finalMove = relativeMove * playerSpeed + Vector3.up * playerVelocity.y;
         controller.Move(finalMove * Time.deltaTime);
     }
 }
